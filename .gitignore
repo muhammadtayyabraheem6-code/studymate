@@ -1,0 +1,21 @@
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Never upload these: keys, the database (accounts and notes), logs
+.env
+.env.*
+!.env.example
+.secret_key
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Rebuilt on every computer, or only local
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+_backup_*/
+*.zip

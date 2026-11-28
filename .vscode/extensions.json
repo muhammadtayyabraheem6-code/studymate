@@ -1,0 +1,4 @@
+{
+  // VS Code offers to install these when you open the folder.
+  "recommendations": ["ms-python.python", "bradlc.vscode-tailwindcss"]
+}

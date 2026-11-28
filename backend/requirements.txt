@@ -1,0 +1,20 @@
+# StudyMate AI backend.  Install:  pip install -r requirements.txt
+# Needs Python 3.10 or newer. Tested on Python 3.13 with these versions.
+fastapi==0.162.2
+uvicorn[standard]==0.54.0
+sqlalchemy==2.1.8
+pydantic==2.14.3
+python-dotenv==1.2.4
+python-multipart==0.0.33
+google-genai==3.0.0
+# Talks to Groq, the backup AI.
+httpx>=0.28,<1
+argon2-cffi==25.1.0
+pyjwt==2.15.1
+pypdf==7.0.0
+python-docx==1.2.0
+python-pptx==1.0.2
+openpyxl==3.1.5
+# YouTube changes often, and newer releases of these two keep transcripts working.
+youtube-transcript-api>=1.2.5
+yt-dlp>=2026.10.26

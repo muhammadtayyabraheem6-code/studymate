@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyMate: your semester, untangled</title>
+<meta name="description" content="Turn every lecture into notes, flashcards and a short quiz, filed under the right course and topic. A study app for university students.">
+<meta name="theme-color" content="#060807">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="vendor/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="landing.css">
+
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#hero" aria-label="StudyMate, back to the top"><span class="mark"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><g fill="#0A0F04"><rect x="15.6" y="3" width="6.4" height="19" rx="3.2" transform="rotate(-11 18.8 20)"/><rect x="26" y="3" width="6.4" height="19" rx="3.2" transform="rotate(13 29.2 20)"/><circle cx="24" cy="27" r="10"/></g><g fill="#C5F04A"><circle cx="20.3" cy="25.2" r="1.6"/><circle cx="27.7" cy="25.2" r="1.6"/></g><g fill="#0A0F04" stroke="#C5F04A" stroke-width="2" stroke-linejoin="round"><path d="M24 31.2C18.4 28.6 11.6 28.1 5 29.2V43.4C11.6 42.3 18.4 42.8 24 45.6Z"/><path d="M24 31.2C29.6 28.6 36.4 28.1 43 29.2V43.4C36.4 42.3 29.6 42.8 24 45.6Z"/></g></svg></span>StudyMate</a>
+    <nav class="nav" aria-label="Sections"><a href="#how">How it works</a><a href="#tools">Study tools</a><a href="#semester">Your semester</a></nav>
+    <div class="top-r"><span class="chip"><i class="dot"></i>powered by Gemini</span><a class="btn ghost sm" href="app/login.html" data-out>Log in</a><a class="btn lime sm" href="app/login.html#signup" data-out>Get started</a><a class="btn lime sm" href="app/" data-in hidden>Open StudyMate</a></div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="chip rv"><i class="dot"></i>pdf / youtube / recording / any topic</span>
+      <h1 class="rv" style="--d:.08s">Your semester,<br><span class="i">untangled.</span></h1>
+      <p class="lede rv" style="--d:.16s">StudyMate turns every course into a clear line of topics, and every lecture into notes, flashcards and a quiz.</p>
+      <div class="cta-row rv" style="--d:.24s"><a class="btn lime" href="app/login.html#signup" data-out>Start your semester</a><a class="btn lime" href="app/" data-in hidden>Open StudyMate</a><a class="btn ghost" href="#tools"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.5v9l8-4.5z" fill="currentColor"/></svg>See what it makes</a></div>
+      <p class="small mono rv" style="--d:.3s">your syllabus / your slides / your pace</p>
+    </div>
+    <div class="rv" style="--d:.2s"><div class="panel glass" id="panel">
+      <div class="hp-head"><span>Operating Systems</span><span class="mono">unit 3 / topic 7</span><span class="mono live"><i class="dot"></i>making</span></div>
+      <div class="hp-body">
+        <div class="tbar" aria-hidden="true"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3l14 8-6 2-2 6z"/></svg></span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span></div>
+        <div class="graph" id="graph">
+          <svg class="wires" id="wires" aria-hidden="true"></svg>
+          <div class="node" data-n="src"><b>Lecture 7.pdf</b><span class="mono">34 slides</span></div>
+          <div class="node topic" data-n="topic"><b>Deadlock prevention</b><span class="mono">unit 3</span></div>
+          <div class="outs">
+            <div class="node done" data-n="o1"><b>Notes</b><span class="mono">ready</span></div>
+            <div class="node done" data-n="o2"><b>12 flashcards</b><span class="mono">ready</span></div>
+            <div class="node busy" data-n="o3"><b>Quiz, 5 questions</b><span class="mono">writing</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hp-log mono">
+        <p>recent lessons</p>
+        <ul>
+          <li><span class="t">09:41</span><span><b>notes ready</b> / Process scheduling</span><span class="t t2">OS</span></li>
+          <li><span class="t">09:12</span><span><b>quiz 82%</b> / Paging</span><span class="t t2">OS</span></li>
+          <li><span class="t">yesterday</span><span><b>35 cards due</b> / all courses</span><span class="t t2">4 courses</span></li>
+        </ul>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="sources" id="how" aria-labelledby="src-h">
+  <div class="wrap">
+    <p class="s-h mono rv" id="src-h">bring whatever your teacher gives you</p>
+    <ul class="s-row">
+      <li class="s-tile rv"><span class="s-ic">PDF</span><span><b>Lecture notes</b><span class="mono">upload a pdf</span></span></li>
+      <li class="s-tile rv" style="--d:.08s"><span class="s-ic">YT</span><span><b>YouTube</b><span class="mono">paste a link</span></span></li>
+      <li class="s-tile rv" style="--d:.16s"><span class="s-ic">REC</span><span><b>Class recording</b><span class="mono">record the lecture</span></span></li>
+      <li class="s-tile rv" style="--d:.24s"><span class="s-ic">Aa</span><span><b>Any topic</b><span class="mono">just type it</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="tools" aria-labelledby="tools-h">
+  <div class="wrap">
+    <span class="chip rv"><i class="dot"></i>study tools</span>
+    <h2 class="rv" id="tools-h" style="margin-top:20px">Most of studying is <span class="i">sorting.</span></h2>
+    <p class="lede rv">Which lecture covers what, where the slides went, what comes next. StudyMate does the sorting, so the time you sit down is time spent learning.</p>
+    <div class="t-grid">
+      <article class="card glass rv">
+        <span class="lab mono">/ outline</span>
+        <h3>One clear line per course</h3>
+        <p>Add a course and StudyMate writes the outline, unit by unit, or follows your teacher’s.</p>
+        <div class="ui">
+          <div class="units" id="units"></div>
+          <div class="cur"><span class="mono" style="color:var(--dim);font-size:12px">unit 2 / divide and conquer</span><span class="mono" style="color:var(--lime);font-size:12px">6 of 20 done</span></div>
+          <div class="cur" style="margin-top:10px;padding-top:12px;border-top:1px solid var(--line)"><span class="mono" style="color:var(--dim);font-size:12px">up next</span><b>Strassen’s matrix multiplication</b></div>
+        </div>
+      </article>
+      <article class="card glass rv" style="--d:.1s">
+        <span class="lab mono">/ notes</span>
+        <h3>Notes that read like a good teacher</h3>
+        <p>Short, in order, with the one line you need to remember marked.</p>
+        <div class="ui notes">
+          <h4>Quick sort</h4>
+          <p><span class="mark-l">Pick a pivot, split the list around it,</span> then sort each side the same way.</p>
+          <p>On average it takes O(n log n). It slows to O(n²) when every pivot is the smallest or largest item.</p>
+        </div>
+      </article>
+      <article class="card glass rv">
+        <span class="lab mono">/ flashcards</span>
+        <h3>Cards that come back on time</h3>
+        <p>Tell it how hard a card was, and it comes back just before you would forget it.</p>
+        <div class="ui">
+          <div class="fc" id="fc" role="button" tabindex="0" aria-label="Flashcard, press to flip">
+            <div class="fc-in">
+              <div class="fc-f"><p>Why does quick sort slow to O(n²)?</p><span class="mono">tap to flip</span></div>
+              <div class="fc-f back"><p>When every pivot is the smallest or largest item, each split removes only one element.</p><span class="mono">quick sort / card 3 of 12</span></div>
+            </div>
+          </div>
+          <div class="sr"><span>again<b>1 min</b></span><span>hard<b>1 day</b></span><span class="on">good<b>3 days</b></span><span>easy<b>7 days</b></span></div>
+        </div>
+      </article>
+      <article class="card glass rv" style="--d:.1s">
+        <span class="lab mono">/ quiz</span>
+        <h3>A quiz before the real one</h3>
+        <p>Five questions on what you just read, with the reason behind every answer.</p>
+        <div class="ui quiz">
+          <div>
+            <p>Which pivot makes an already sorted list the worst case?</p>
+            <div class="opt"><i></i>The middle item</div>
+            <div class="opt ok"><i></i>The first item</div>
+            <div class="opt"><i></i>A random item</div>
+          </div>
+          <div class="ring rv" style="--p:82"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3"/><circle class="arc" cx="18" cy="18" r="15.9" fill="none" stroke="#C5F04A" stroke-width="3" stroke-linecap="round" pathLength="100"/></svg><b>82%</b></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="expand" aria-labelledby="ex-h">
+  <div class="ex-stick">
+    <div class="ex-panel" id="exPanel">
+      <div class="ex-in" id="exIn">
+        <p class="mono">why it works</p>
+        <h2 id="ex-h">The best study plan is the one you <span class="i" id="scr">actually open.</span></h2>
+        <div class="ex-btn" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 48 48"><g fill="#C5F04A"><rect x="15.6" y="3" width="6.4" height="19" rx="3.2" transform="rotate(-11 18.8 20)"/><rect x="26" y="3" width="6.4" height="19" rx="3.2" transform="rotate(13 29.2 20)"/><circle cx="24" cy="27" r="10"/></g><g fill="#0A0F04"><circle cx="20.3" cy="25.2" r="1.6"/><circle cx="27.7" cy="25.2" r="1.6"/></g><g fill="#C5F04A" stroke="#0A0F04" stroke-width="2" stroke-linejoin="round"><path d="M24 31.2C18.4 28.6 11.6 28.1 5 29.2V43.4C11.6 42.3 18.4 42.8 24 45.6Z"/><path d="M24 31.2C29.6 28.6 36.4 28.1 43 29.2V43.4C36.4 42.3 29.6 42.8 24 45.6Z"/></g></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="semester" aria-labelledby="day-h">
+  <div class="wrap">
+    <span class="chip rv"><i class="dot"></i>your home screen</span>
+    <h2 class="rv" id="day-h" style="margin-top:20px">A Tuesday night, <span class="i">seen from StudyMate.</span></h2>
+    <p class="lede rv">The page you open when you sit down: what is next, what is waiting, and how far each course has come.</p>
+    <div class="dash glass rv">
+      <div class="d-box d-next">
+        <span class="mono">up next / probability and statistics</span>
+        <h3>Sample spaces</h3>
+        <p>Axioms of probability, and conditional probability. Topic 1 of 28.</p>
+        <a class="btn lime sm" href="app/login.html#signup">Start topic 1</a>
+      </div>
+      <div class="d-box">
+        <span class="mono">today / 4 things, 1 done</span>
+        <ul class="d-list">
+          <li><span>Notes for Deadlock prevention</span><span class="tag">writing</span></li>
+          <li><span>Review 35 flashcards</span><span class="tag go">review</span></li>
+          <li><span>Quiz on Process scheduling</span><span class="tag">5 questions</span></li>
+          <li><span style="color:var(--dim);text-decoration:line-through">Cards for CSS Flexbox</span><span class="tag">done</span></li>
+        </ul>
+      </div>
+      <div class="d-box d-read">
+        <span class="mono">keep reading</span>
+        <div class="ring" style="--p:62"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3"/><circle class="arc" cx="18" cy="18" r="15.9" fill="none" stroke="#C5F04A" stroke-width="3" stroke-linecap="round" pathLength="100"/></svg><b>62%</b></div>
+        <b>Elements of the greedy strategy</b>
+        <span class="mono">stopped at activity selection</span>
+      </div>
+      <div class="bars">
+        <div class="bar"><span>Operating Systems<b>6/24</b></span><i style="--w:25%"></i></div>
+        <div class="bar"><span>Algorithms<b>9/20</b></span><i style="--w:45%"></i></div>
+        <div class="bar"><span>Probability<b>0/28</b></span><i style="--w:0%"></i></div>
+        <div class="bar"><span>Web Technologies<b>4/18</b></span><i style="--w:22%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="num-h">
+  <div class="wrap">
+    <h2 class="rv" id="num-h">One semester, <span class="i">so far.</span></h2>
+    <div class="n-row">
+      <div class="n rv"><span class="n-v" data-to="31">31</span><span class="mono">lessons made</span></div>
+      <div class="n rv" style="--d:.1s"><span class="n-v" data-to="146">146</span><span class="mono">flashcards mastered</span></div>
+      <div class="n rv" style="--d:.2s"><span class="n-v" data-to="78" data-suffix="%">78%</span><span class="mono">quiz accuracy</span></div>
+    </div>
+    <p class="note mono">sample semester of one student</p>
+  </div>
+</section>
+
+<section class="band" id="start" style="padding-top:20px" aria-labelledby="cta-h">
+  <div class="wrap cta-in">
+    <div class="cta-l rv">
+      <a class="brand" href="#hero"><span class="mark"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><g fill="#0A0F04"><rect x="15.6" y="3" width="6.4" height="19" rx="3.2" transform="rotate(-11 18.8 20)"/><rect x="26" y="3" width="6.4" height="19" rx="3.2" transform="rotate(13 29.2 20)"/><circle cx="24" cy="27" r="10"/></g><g fill="#C5F04A"><circle cx="20.3" cy="25.2" r="1.6"/><circle cx="27.7" cy="25.2" r="1.6"/></g><g fill="#0A0F04" stroke="#C5F04A" stroke-width="2" stroke-linejoin="round"><path d="M24 31.2C18.4 28.6 11.6 28.1 5 29.2V43.4C11.6 42.3 18.4 42.8 24 45.6Z"/><path d="M24 31.2C29.6 28.6 36.4 28.1 43 29.2V43.4C36.4 42.3 29.6 42.8 24 45.6Z"/></g></svg></span>StudyMate</a>
+      <p>Notes, flashcards and quizzes for the courses you are taking.</p>
+      <nav class="f-links" aria-label="More"><a href="#how">How it works</a><a href="#tools">Study tools</a><a href="#semester">Your semester</a><a href="app/login.html">Log in</a></nav>
+    </div>
+    <div class="cta-card rv" style="--d:.1s">
+      <span class="mono">get started</span>
+      <h2 id="cta-h">Pick the course you are <span class="i">most behind</span> in.</h2>
+      <p>Add it tonight. StudyMate writes the outline and makes your first lesson while you read the intro.</p>
+      <form class="join" id="join"><label for="email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Your email</label><input id="email" type="email" placeholder="you@university.edu" autocomplete="email" required><button class="btn" type="submit">Create account</button></form>
+      <p class="join-msg" id="joinMsg" role="status"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap f-in"><span>StudyMate</span><span class="mono">notes / flashcards / quizzes</span></div></footer>
+<script src="landing.js"></script>
+</body>
+</html>

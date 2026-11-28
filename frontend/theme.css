@@ -1,0 +1,177 @@
+/*
+  StudyMate colours and the pieces every page shares. Imported by landing.css and app/app.css.
+
+  The palette has three parts:
+    the night   ink, night, snow, haze, dim         background and text
+    the light   accent, accent-hi, accent-lo         buttons, the current page, focus, your own progress
+    the lines   blue ... cyan                        one colour per course, as on a metro map
+
+  Settings can swap the night and the light: it puts data-theme on <html> (see theme.js) and the
+  blocks under "Themes" below replace these values. The six course lines stay the same in every theme.
+  "night" (black desk, one lime light, Geist) is the default since 21 November; the others keep the
+  first design's faces. Long reading (lesson notes) stays in Newsreader in every theme, and
+  --font-display (Instrument Serif) is only for short italic words in headings.
+*/
+@theme static {
+  --color-*: initial;
+
+  --color-ink: #0b0c22;          /* the night behind everything */
+  --color-panel: #121433;        /* cards and panels: solid, no see-through glass */
+  --color-panel-2: #1a1c40;      /* a panel raised above another, or hovered */
+  --color-night: #1d1f47;        /* menus, select lists, tooltips */
+  --color-white: #ffffff;
+  --color-snow: #f5f3ee;         /* main text */
+  --color-haze: #abacc9;         /* secondary text */
+  --color-dim: #7d7ea6;          /* quiet labels */
+  --color-line: rgb(206 210 255 / 0.12);
+  --color-mist: #ced2ff;         /* the light in glass and hairlines; use it with an opacity, e.g. bg-mist/5 */
+
+  --color-accent: #f5c466;       /* lamplight */
+  --color-accent-hi: #ffe3a8;    /* its bright edge: gradients, links, focus rings */
+  --color-accent-lo: #eba53c;    /* its deep edge: pressed and hover states */
+  --color-on-accent: #1c1433;    /* text that sits on the accent */
+
+  --color-blue: #54a0fe;
+  --color-emerald: #3add9e;
+  --color-amber: #ffa24d;
+  --color-coral: #fc7182;
+  --color-violet: #b58bf9;
+  --color-cyan: #2fd4ec;
+
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-display: "Instrument Serif", "Newsreader", ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --tint: 206 210 255;                    /* the light glass picks up, as R G B */
+    --base: 8 9 26;                         /* what glass is made of, as R G B */
+    --glow-1: rgb(96 86 236 / 0.34);        /* soft light behind the landing page's night */
+    --glow-2: rgb(46 120 214 / 0.14);
+    --glow-3: rgb(255 176 92 / 0.07);
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);      /* fast start, long gentle stop */
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);   /* a small overshoot, for things that pop */
+  }
+
+  /* ---- Themes ----
+     They work on any element, so Settings can show each one inside its own small preview.
+     "lamplight" repeats the default values above for that reason. */
+  [data-theme="night"] {
+    --color-ink: #060807; --color-panel: #0c0f0d; --color-panel-2: #131714; --color-night: #181c19;
+    --color-snow: #f1f4ee; --color-haze: #a3aaa1; --color-dim: #727a70;
+    --color-line: rgb(232 240 226 / 0.1); --color-mist: #e8f0e2;
+    --color-accent: #c5f04a; --color-accent-hi: #dcf78c; --color-accent-lo: #a9d62e; --color-on-accent: #0a0f04;
+    --tint: 232 240 226; --base: 3 4 3;
+    --glow-1: rgb(197 240 74 / 0.12); --glow-2: rgb(126 200 240 / 0.08); --glow-3: rgb(240 166 201 / 0.05);
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  [data-theme="lamplight"] {
+    --color-ink: #0b0c22; --color-panel: #121433; --color-panel-2: #1a1c40; --color-night: #1d1f47;
+    --color-snow: #f5f3ee; --color-haze: #abacc9; --color-dim: #7d7ea6;
+    --color-line: rgb(206 210 255 / 0.12); --color-mist: #ced2ff;
+    --color-accent: #f5c466; --color-accent-hi: #ffe3a8; --color-accent-lo: #eba53c; --color-on-accent: #1c1433;
+    --tint: 206 210 255; --base: 8 9 26;
+    --glow-1: rgb(96 86 236 / 0.34); --glow-2: rgb(46 120 214 / 0.14); --glow-3: rgb(255 176 92 / 0.07);
+  }
+  [data-theme="aurora"] {
+    --color-ink: #0a0920; --color-panel: #121031; --color-panel-2: #1a173f; --color-night: #1e1a49;
+    --color-snow: #f3f2fa; --color-haze: #aaa9c9; --color-dim: #7c7ba6;
+    --color-line: rgb(214 208 255 / 0.12); --color-mist: #d6d0ff;
+    --color-accent: #9d94ff; --color-accent-hi: #c9c2ff; --color-accent-lo: #7f72f6; --color-on-accent: #100c2c;
+    --tint: 214 208 255; --base: 8 7 24;
+    --glow-1: rgb(124 92 255 / 0.36); --glow-2: rgb(40 170 220 / 0.14); --glow-3: rgb(214 92 255 / 0.08);
+  }
+  [data-theme="lagoon"] {
+    --color-ink: #06131a; --color-panel: #0c1d26; --color-panel-2: #122832; --color-night: #15303b;
+    --color-snow: #eef6f4; --color-haze: #9db7ba; --color-dim: #6f8c90;
+    --color-line: rgb(200 240 245 / 0.12); --color-mist: #c8f0f5;
+    --color-accent: #5fe6bf; --color-accent-hi: #aaf5dd; --color-accent-lo: #35cfa2; --color-on-accent: #04201a;
+    --tint: 200 240 245; --base: 4 14 20;
+    --glow-1: rgb(26 150 160 / 0.34); --glow-2: rgb(40 110 214 / 0.14); --glow-3: rgb(90 230 180 / 0.06);
+  }
+  [data-theme="rose"] {
+    --color-ink: #150b1e; --color-panel: #1d1129; --color-panel-2: #261635; --color-night: #2c1a3d;
+    --color-snow: #f8f1f4; --color-haze: #c0a9be; --color-dim: #917a96;
+    --color-line: rgb(255 214 238 / 0.12); --color-mist: #ffd6ee;
+    --color-accent: #ff8fa8; --color-accent-hi: #ffc4d0; --color-accent-lo: #f4688a; --color-on-accent: #2c0816;
+    --tint: 255 214 238; --base: 16 8 22;
+    --glow-1: rgb(204 70 160 / 0.3); --glow-2: rgb(110 80 230 / 0.16); --glow-3: rgb(255 140 120 / 0.07);
+  }
+
+  html { background: var(--color-ink); }
+  ::selection { background: color-mix(in oklab, var(--color-accent) 38%, transparent); }
+  :focus-visible { outline: 2px solid var(--color-accent-hi); outline-offset: 3px; }
+}
+
+/* Moving between pages: the old page fades into the new one instead of flashing. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.24s; }
+
+@layer components {
+  .wd-87 { font-stretch: 87.5%; }
+  .wd-112 { font-stretch: 112.5%; }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* A panel: a solid surface with a hairline edge. (Named "glass" for history; there is no blur.) */
+  .glass {
+    background: var(--color-panel);
+    border: 1px solid rgb(var(--tint) / 0.1);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  }
+  .glass-quiet { background: var(--color-panel); border: 1px solid rgb(var(--tint) / 0.08); }
+
+  /* A course's short name in its line colour. Set the colour with style="--c:var(--color-blue)". */
+  .badge {
+    --c: var(--color-haze);
+    display: inline-grid; place-items: center; flex: none;
+    min-width: 40px; height: 24px; padding: 0 6px; border-radius: 7px;
+    font-size: 12px; font-weight: 750; font-stretch: 87.5%; letter-spacing: .02em; line-height: 1;
+    color: color-mix(in oklab, var(--c) 80%, white);
+    background: color-mix(in oklab, var(--c) 17%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 42%, transparent);
+  }
+
+  .btn-light, .btn-ghost, .btn-quiet, .btn-danger, .btn-ink, .btn-ink-line {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 44px; padding: 0 22px; border-radius: 999px;
+    font-weight: 600; font-size: 15px; white-space: nowrap;
+    transition: transform .2s var(--ease-smooth), background-color .15s, border-color .15s, color .15s, opacity .15s;
+  }
+  :is(.btn-light, .btn-ghost, .btn-quiet, .btn-danger, .btn-ink, .btn-ink-line):active:not(:disabled) { transform: scale(.97); transition-duration: .08s; }
+
+  /* The main action, in the accent colour: the one thing on a page that asks to be pressed. */
+  .btn-light { color: var(--color-on-accent); font-weight: 650; background: var(--color-accent); }
+  .btn-light:hover:not(:disabled) { background: color-mix(in oklab, var(--color-accent) 86%, white); }
+  .btn-light:active:not(:disabled) { background: var(--color-accent-lo); }
+
+  .btn-ghost { color: var(--color-snow); border: 1px solid rgb(var(--tint) / 0.2); background: transparent; }
+  .btn-ghost:hover:not(:disabled) { background: rgb(var(--tint) / 0.07); border-color: rgb(var(--tint) / 0.32); }
+
+  /* The one gold thing on Home (and its preview on the landing page): what to study next.
+     Text and buttons on it are dark ink. */
+  .up-next {
+    display: flex; flex-direction: column; min-width: 0; padding: 30px 32px;
+    border-radius: 24px; background: var(--color-accent); color: var(--color-on-accent);
+  }
+  .up-next :focus-visible { outline-color: var(--color-on-accent); }
+  .up-next ::selection { background: color-mix(in oklab, var(--color-on-accent) 22%, transparent); }
+  @media (max-width: 639px) { .up-next { padding: 22px 20px; border-radius: 20px; } }
+  .btn-ink { background: var(--color-on-accent); color: var(--color-snow); }
+  .btn-ink:hover:not(:disabled) { background: color-mix(in oklab, var(--color-on-accent) 82%, white); }
+  .btn-ink-line { color: var(--color-on-accent); border: 1px solid color-mix(in oklab, var(--color-on-accent) 34%, transparent); }
+  .btn-ink-line:hover:not(:disabled) { background: color-mix(in oklab, var(--color-on-accent) 8%, transparent); border-color: color-mix(in oklab, var(--color-on-accent) 55%, transparent); }
+}
+
+/* People who turned animations off in their system settings get none here either. */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, ::before, ::after {
+    animation-duration: .001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: .001s !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+  }
+}

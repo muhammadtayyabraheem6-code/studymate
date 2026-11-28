@@ -1,0 +1,23 @@
+{
+  // F5 starts the StudyMate website with the debugger and opens it in the browser.
+  // Shift+F5 stops it. After changing a Python file, Ctrl+Shift+F5 restarts it.
+  // It uses backend/.venv, which run.bat creates the first time.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "StudyMate website",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/main.py",
+      "args": ["--open"],
+      "cwd": "${workspaceFolder}/backend",
+      "python": "${workspaceFolder}/backend/.venv/bin/python",
+      "windows": {
+        "python": "${workspaceFolder}/backend/.venv/Scripts/python.exe"
+      },
+      "pythonArgs": ["-Xfrozen_modules=off"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

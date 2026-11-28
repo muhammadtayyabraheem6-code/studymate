@@ -1,0 +1,12 @@
+{
+  // Use the Python environment that run.bat creates in backend\.venv.
+  "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
+  // The backend imports its own files by name (from config import ..., import ai).
+  "python.analysis.extraPaths": ["backend"],
+  // Tailwind v4 rules such as @theme and @source are not CSS errors.
+  "css.lint.unknownAtRules": "ignore",
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true
+  }
+}

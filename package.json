@@ -1,0 +1,14 @@
+{
+  "name": "studymate-ai",
+  "private": true,
+  "version": "2.0.0",
+  "description": "StudyMate AI: semester study assistant (Web Technologies project)",
+  "scripts": {
+    "css": "tailwindcss -i frontend/app/app.css -o frontend/app/app.out.css",
+    "css:app": "tailwindcss -i frontend/app/app.css -o frontend/app/app.out.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,5 @@
+# Keep line endings right on every computer:
+# run.sh must stay LF for Linux and Mac, run.bat CRLF for Windows.
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
